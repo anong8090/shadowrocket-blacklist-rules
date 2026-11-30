@@ -1,12 +1,16 @@
 # Shadowrocket 黑名单规则（个人自用）
 
-纯域名黑名单版 v6.12：只有需要走代理的域名/规则集走 PROXY，其余全部直连。
+纯域名黑名单版 v6.13：只有需要走代理的域名/规则集走 PROXY，其余全部直连。
 
-- 规则段：45 条 PROXY 规则 + Global DOMAIN-SET（35,132 条域名）+ 46 条 DIRECT 豁免（富途/Moomoo 41 条 + 苹果 5 条） + `FINAL,DIRECT`
+- 规则段：46 条 PROXY 规则 + Global DOMAIN-SET（35,132 条域名）+ 46 条 DIRECT 豁免（富途/Moomoo 41 条 + 苹果 5 条） + `FINAL,DIRECT`
 - 无策略组：走哪个节点只由 Shadowrocket 首页选中的节点决定
 - 无单独 DIRECT 规则：中国域名、微信、B站等靠 FINAL 兜底直连
 - 核心名单：blackmatrix7 Global（35,312 条）+ Google / YouTube / Telegram / GitHub / Facebook / Gemini 等规则集，另含 Muse / Meta 域名（muse.ai、meta.ai 等）
 - 规则集为远程 RULE-SET，Shadowrocket 内可自动更新
+
+## v6.13 变更（2026-11-30）
+
+写死 T3 Connect 中转域名 1 条 PROXY：`t3coderelay.com`（后缀）。起因：手机 T3 App 经 T3 Connect 连 Mac mini 时，诊断显示「此设备」「T3 Connect」均正常，失败在取主机隧道地址一步——`prod-*.t3coderelay.com/.well-known/t3/environment` 直连传输层失败（T3 官方排查文档同款报错，指向本机 VPN／DNS 过滤）。该域名不在 Global 大名单内，规则模式下走直连被挡，补后缀规则走代理解决。
 
 ## v6.12 变更（2026-11-21）
 
@@ -89,6 +93,6 @@ https://raw.githubusercontent.com/anong8090/shadowrocket-blacklist-rules/main/me
 3. 点已下载的配置，设为使用中
 4. 首页添加自己的节点/订阅，选一个可用节点连接，全局路由选「配置」
 
-已导入过的，在远程文件上更新一次即可升级到 v6.12。
+已导入过的，在远程文件上更新一次即可升级到 v6.13。
 
 注：本配置不含任何节点、账号或密钥。
