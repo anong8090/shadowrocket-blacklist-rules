@@ -1,12 +1,16 @@
 # Shadowrocket 黑名单规则（个人自用）
 
-纯域名黑名单版 v6.13：只有需要走代理的域名/规则集走 PROXY，其余全部直连。
+纯域名黑名单版 v6.14：只有需要走代理的域名/规则集走 PROXY，其余全部直连。
 
-- 规则段：46 条 PROXY 规则 + Global DOMAIN-SET（35,132 条域名）+ 46 条 DIRECT 豁免（富途/Moomoo 41 条 + 苹果 5 条） + `FINAL,DIRECT`
+- 规则段：34 条写死 PROXY 规则 + 8 个远程规则集（含 Global DOMAIN-SET 35,132 条域名）+ 46 条 DIRECT 豁免（富途/Moomoo 41 条 + 苹果 5 条） + `FINAL,DIRECT`
 - 无策略组：走哪个节点只由 Shadowrocket 首页选中的节点决定
 - 无单独 DIRECT 规则：中国域名、微信、B站等靠 FINAL 兜底直连
-- 核心名单：blackmatrix7 Global（35,312 条）+ Google / YouTube / Telegram / GitHub / Facebook / Gemini 等规则集，另含 Muse / Meta 域名（muse.ai、meta.ai 等）
+- 核心名单：blackmatrix7 Global（35,312 条）+ Google / YouTube / Telegram / Facebook / Gemini / Mail 等规则集，另含 Muse / Meta 域名（muse.ai、meta.ai 等）
 - 规则集为远程 RULE-SET，Shadowrocket 内可自动更新
+
+## v6.14 变更（2026-12-03）
+
+全表复审精简（覆盖不变，只减冗余）：① Google 表由 LingJingMaster 换成 blackmatrix7 同名表，统一名单来源；② 删 LingJingMaster AI 表——实查 grok.com、x.ai、perplexity.ai 均在 Global 内，核心 AI 已写死、Gemini 有专表；③ 删 GitHub / GitLab / Atlassian 三张分表，内容与 Global 高度重叠（GitHub 另有四条写死）；④ skip-proxy 删基底模板残留的建行 / 农行 / 邮储域名。两处复审后决定不动：Mail 表保留——实查 office365.com、hotmail.com 不在 Global 内，它是 Outlook 应用端点的唯一覆盖；mzstatic.com 不在 Global 内、本来就走直连，苹果直连口径无缺口，不补规则。
 
 ## v6.13 变更（2026-11-30）
 
@@ -93,6 +97,6 @@ https://raw.githubusercontent.com/anong8090/shadowrocket-blacklist-rules/main/me
 3. 点已下载的配置，设为使用中
 4. 首页添加自己的节点/订阅，选一个可用节点连接，全局路由选「配置」
 
-已导入过的，在远程文件上更新一次即可升级到 v6.13。
+已导入过的，在远程文件上更新一次即可升级到 v6.14。
 
 注：本配置不含任何节点、账号或密钥。
